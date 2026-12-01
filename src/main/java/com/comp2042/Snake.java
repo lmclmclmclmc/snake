@@ -1,161 +1,73 @@
 package com.comp2042;
 
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.paint.Color;
+import java.awt.Point;
+import java.util.List;
 
-import java.awt.*;
-import java.util.ArrayList;
-
+/** Connects the snake's movement state to the obstacle field and board renderer. */
 public class Snake {
-    private Color headColor = Color.web("2eb872");
-    private Color bodyColor = Color.web("a3de83");
-    private boolean dead = false;
-    private final Point head = new Point();
-    private final ArrayList<Point> body = new ArrayList<>();
-    private final int gx;
-    private final int gy;
-    private boolean ignoreBorders = false;
-    private boolean noBorder;
-    private Obstacle obstacle;
-    private Image imgInputHead = new Image("resources/views/res/snakehead.png");
-    private ImageView imageHead = new ImageView(imgInputHead);
-    private Image imgInputBody = new Image("resources/views/res/snakebody.png");
-    private ImageView imageBody = new ImageView(imgInputBody);
-    private Image imgInputTurn = new Image("resources/views/res/snaketurnleft.png");
-    private ImageView imageTurn = new ImageView(imgInputTurn);
-    private Image imgInputTail = new Image("resources/views/res/snaketail.png");
-    private ImageView imageTail = new ImageView(imgInputTail);
-    private int snakeDir = 270;
+    private final SnakeMovement movement;
+    private final Obstacle obstacle;
 
-    public Snake(int x, int y, boolean noBorder, Obstacle obstacle) {
+    /**
+     * Creates the starting snake and binds it to the level's obstacles.
+     *
+     * @param width number of columns
+     * @param height number of rows
+     * @param noBorder whether wrapping starts enabled
+     * @param obstacle obstacle field for the run
+     */
+    public Snake(int width, int height, boolean noBorder, Obstacle obstacle) {
         this.obstacle = obstacle;
-        this.noBorder = noBorder;
-        this.head.setLocation(x / 2, y / 2);
-        this.body.add(new Point(x / 2 + 1, y / 2));
-        this.gx = x;
-        this.gy = y;
+        this.movement = new SnakeMovement(width, height, noBorder);
     }
 
-    public void move(char dir) {
-        body.add(new Point(head));
-        switch (dir) {
-            case 'U':
-                snakeDir = 0;
-                head.translate(0, -1);
-                if (borderControl() && (!ignoreBorders && !noBorder) || obstacle.getObstacles().contains(head)) {
-                    head.translate(0, 1);
-                    dead = true;
-                } else if (borderControl() && (ignoreBorders || noBorder)) {
-                    head.setLocation(head.getX(), gy - 1);
-                }
-                break;
-
-            case 'D':
-                snakeDir = 180;
-                head.translate(0, 1);
-                if (borderControl() && (!ignoreBorders && !noBorder) || obstacle.getObstacles().contains(head)) {
-                    head.translate(0, -1);
-                    dead = true;
-                } else if (borderControl() && (ignoreBorders || noBorder)) {
-                    head.setLocation(head.getX(), 0);
-                }
-                break;
-
-            case 'L':
-                snakeDir = 270;
-                head.translate(-1, 0);
-                if (borderControl() && (!ignoreBorders && !noBorder) || obstacle.getObstacles().contains(head)) {
-                    head.translate(1, 0);
-                    dead = true;
-                } else if (borderControl() && (ignoreBorders || noBorder)) {
-                    head.setLocation(gx - 1, head.getY());
-                }
-                break;
-
-            case 'R':
-                snakeDir = 90;
-                head.translate(1, 0);
-                if (borderControl() && (!ignoreBorders && !noBorder) || obstacle.getObstacles().contains(head)) {
-                    head.translate(-1, 0);
-                    dead = true;
-                } else if (borderControl() && (ignoreBorders || noBorder)) {
-                    head.setLocation(0, head.getY());
-                }
-                break;
-        }
-
-        if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
-            dead = true;
-        }
+    /**
+     * Delegates one movement attempt to the model.
+     *
+     * @param direction direction to attempt
+     * @param coin current coin
+     * @return true when the move collects the coin
+     */
+    boolean advance(SnakeMovement.Direction direction, Coin coin) {
+        return movement.advance(direction, coin.getPos(), obstacle.getObstacles());
     }
 
-    public int getBodyDir(int bodyCount) {
-        if (bodyCount == 0) {
-            return 0;
-        } else if (body.get(bodyCount).getY() == body.get(bodyCount - 1).getY()) {
-            return 270;
-        } else {
-            return 0;
-        }
+    /**
+     * Checks whether the snake occupies a cell.
+     *
+     * @param cell board cell to test
+     * @return true when the cell contains the head or a body segment
+     */
+    boolean occupies(Point cell) {
+        return movement.occupies(cell);
     }
 
-    public boolean ateCoin(Coin coin) {
-        if (!head.equals(coin.getPos())) {
-            body.remove(0);
-        }
-        return head.equals(coin.getPos());
+    /** {@return a copied list of segments ordered from tail to neck} */
+    public List<Point> getBody() {
+        return movement.body();
     }
 
-    private boolean borderControl() {
-        return head.getX() < 0 || head.getY() < 0 || head.getX() >= gx || head.getY() >= gy;
-    }
-
-    public boolean hitSelf() {
-        return body.contains(head);
-    }
-
-    public ArrayList<Point> getBody() {
-        return new ArrayList<>(body);
-    }
-
+    /** {@return a copy of the current head position} */
     public Point getHead() {
-        return new Point(head);
+        return movement.head();
     }
 
-    public Color getHeadColor() {
-        return headColor;
-    }
-
-    public Color getBodyColor() {
-        return bodyColor;
-    }
-
+    /** {@return whether a collision has ended the run} */
     public boolean getDead() {
-        return dead;
+        return movement.isDead();
     }
 
-    public void ignoreBorders(boolean ign) {
-        ignoreBorders = ign;
+    /**
+     * Updates the temporary wall-wrap effect.
+     *
+     * @param active whether the Blue coin effect is active
+     */
+    public void ignoreBorders(boolean active) {
+        movement.setWrapPowerUp(active);
     }
 
-    public ImageView getImageViewHead() {
-        return imageHead;
-    }
-
-    public ImageView getImageViewBody() {
-        return imageBody;
-    }
-
-    public ImageView getImageViewTurn() {
-        return imageTurn;
-    }
-
-    public int getSnakeDir() {
-        return snakeDir;
-    }
-
-    public ImageView getImageViewTail() {
-        return imageTail;
+    /** {@return the head rotation in degrees} */
+    public int getHeadingRotation() {
+        return movement.rotation();
     }
 }

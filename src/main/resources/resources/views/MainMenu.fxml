@@ -1,16 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
+<?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane id="backgroundPane" maxHeight="400.0" maxWidth="550.0" minHeight="400.0" minWidth="550.0" prefHeight="400.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.comp2042.MainMenuController">
+<HBox prefWidth="928" prefHeight="590" styleClass="arcade-menu"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.comp2042.MainMenuController">
     <stylesheets>
-        <URL value="@styling.css" />
+        <URL value="@menu.css" />
     </stylesheets>
-    <children>
-        <Label id="title" alignment="CENTER" contentDisplay="CENTER" layoutY="110.0" prefHeight="35.0" prefWidth="550.0" text="Snake Game" textAlignment="CENTER" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
-        <Button fx:id="btn_start" layoutY="180.0" minHeight="40.0" minWidth="115.0" mnemonicParsing="false" onAction="#handleStart" prefHeight="40.0" prefWidth="115.0" styleClass="startAndQuitBtn" text="Start" textFill="WHITE" AnchorPane.leftAnchor="217.5" />
-    </children>
-</AnchorPane>
+    <VBox prefWidth="422" minWidth="422" spacing="10" styleClass="menu-hero">
+        <Label text="SNAKE" styleClass="menu-title" />
+        <Label text="Collect coins. Keep moving." styleClass="menu-tagline" />
+        <Region minHeight="8" />
+        <Canvas fx:id="heroBoard" width="350" height="276" mouseTransparent="true" />
+        <Region VBox.vgrow="ALWAYS" />
+        <HBox spacing="15" styleClass="menu-controls">
+            <VBox spacing="6" alignment="TOP_CENTER">
+                <Label text="← ↑ ↓ →" styleClass="menu-key" />
+                <Label text="Move" styleClass="menu-key-caption" />
+            </VBox>
+            <VBox spacing="6" alignment="TOP_CENTER">
+                <Label text="P" styleClass="menu-key" />
+                <Label text="Pause" styleClass="menu-key-caption" />
+            </VBox>
+            <VBox spacing="6" alignment="TOP_CENTER">
+                <Label text="TAB" styleClass="menu-key" />
+                <Label text="Restart" styleClass="menu-key-caption" />
+            </VBox>
+            <VBox spacing="6" alignment="TOP_CENTER">
+                <Label text="ESC" styleClass="menu-key" />
+                <Label text="Menu" styleClass="menu-key-caption" />
+            </VBox>
+        </HBox>
+    </VBox>
+    <VBox HBox.hgrow="ALWAYS" spacing="12" styleClass="menu-setup">
+        <Label text="Choose a level" styleClass="setup-title" />
+        <VBox fx:id="levelCards" spacing="8" />
+        <Label fx:id="levelDescription" wrapText="true" minHeight="37" maxWidth="Infinity"
+               styleClass="setup-description" />
+        <VBox spacing="4" styleClass="setup-options">
+            <CheckBox fx:id="adaptiveSpeed" text="Adaptive speed" styleClass="speed-option">
+                <tooltip>
+                    <Tooltip text="The snake speeds up every three coins, up to a fixed limit." />
+                </tooltip>
+            </CheckBox>
+            <Label text="Speed increases as you collect coins." styleClass="option-caption" />
+        </VBox>
+        <Region VBox.vgrow="ALWAYS" />
+        <Button fx:id="btn_start" defaultButton="true" maxWidth="Infinity" minHeight="52"
+                text="Play Classic" onAction="#handleStart" styleClass="play-button" />
+    </VBox>
+</HBox>

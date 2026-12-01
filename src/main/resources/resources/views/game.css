@@ -1,0 +1,154 @@
+.game-scene {
+    -fx-font-family: "System";
+    -fx-padding: 23 28 25 28;
+    -fx-background-color: linear-gradient(to bottom right, #203b32, #152a23);
+}
+
+.game-title {
+    -fx-font-size: 31px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #edf5e6;
+}
+
+.game-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #bfd0c0;
+}
+
+.mode-chip, .status-chip {
+    -fx-padding: 7 12;
+    -fx-background-radius: 13;
+    -fx-border-radius: 13;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.mode-chip {
+    -fx-background-color: #2c453b;
+    -fx-border-color: #51695b;
+    -fx-text-fill: #dce8db;
+}
+
+.status-chip {
+    -fx-background-color: #c6e9a0;
+    -fx-text-fill: #203b28;
+}
+
+.board-frame {
+    -fx-background-color: #10241c;
+    -fx-background-radius: 16;
+    -fx-border-color: #4d6a5c;
+    -fx-border-radius: 16;
+    -fx-padding: 6;
+}
+
+.board-overlay {
+    -fx-background-color: #0c211a66;
+    -fx-background-radius: 11;
+}
+
+.overlay-card {
+    -fx-padding: 20 28 22 28;
+    -fx-background-color: #1a362d;
+    -fx-background-radius: 14;
+    -fx-border-color: #7a9b79;
+    -fx-border-radius: 14;
+}
+
+.overlay-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #edf5e6;
+}
+
+.overlay-hint {
+    -fx-font-size: 13px;
+    -fx-text-fill: #c3d3c4;
+}
+
+.overlay-lost .overlay-card {
+    -fx-border-color: #d5ac70;
+}
+
+.overlay-won .overlay-card {
+    -fx-border-color: #bfe886;
+}
+
+.game-sidebar {
+    -fx-padding: 20 19 18 19;
+    -fx-background-color: #f2f4e9;
+    -fx-background-radius: 16;
+    -fx-border-color: #c9d5c4;
+    -fx-border-radius: 16;
+}
+
+.stat-name {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4a6250;
+}
+
+.score-value {
+    -fx-font-size: 55px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #203e30;
+}
+
+.stat-value {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #203e30;
+}
+
+.game-sidebar .progress-bar > .track {
+    -fx-background-color: #dbe4d3;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+}
+
+.game-sidebar .progress-bar > .bar {
+    -fx-background-color: #729b51;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-padding: 0;
+}
+
+.game-action {
+    -fx-min-height: 36;
+    -fx-background-insets: 0;
+    -fx-background-color: #e6ece0;
+    -fx-background-radius: 8;
+    -fx-border-color: #ccdacc;
+    -fx-border-radius: 8;
+    -fx-text-fill: #274634;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.game-action:hover {
+    -fx-background-color: #dce7d6;
+}
+
+.game-action:focused {
+    -fx-border-color: #507a55;
+    -fx-border-width: 2;
+}
+
+.game-action.pause-action {
+    -fx-background-color: #b9eb79;
+    -fx-border-color: #9dd16b;
+}
+
+.game-action.pause-action:hover {
+    -fx-background-color: #a9db6d;
+}
+
+.game-action:disabled {
+    -fx-opacity: 0.54;
+}
+
+.game-keys {
+    -fx-font-size: 11px;
+    -fx-text-fill: #526856;
+}
