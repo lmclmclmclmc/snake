@@ -2,6 +2,7 @@ package com.comp2042;
 
 import javafx.scene.paint.Color;
 
+/** Tracks the board, points and win condition for one run. */
 public class Game {
     private Color color = Color.web("feffe4");
     private final int width;
@@ -16,6 +17,14 @@ public class Game {
     private final boolean powerUp;
     private final boolean noBorder;
 
+    /**
+     * Creates a classic game with custom board dimensions.
+     *
+     * @param x board width
+     * @param y board height
+     * @param powerUp whether special coins are enabled
+     * @param difficulty E for wrapping, N for normal, or H for a faster game
+     */
     public Game(int x, int y, boolean powerUp, char difficulty) {
         this(x, y, powerUp, difficulty == 'E', new GamePace(switch (difficulty) {
             case 'E', 'N' -> 8.5;
@@ -24,7 +33,11 @@ public class Game {
         }, false), Integer.MAX_VALUE, 0);
     }
 
-    /** Creates a game with the selected level's dimensions, speed and coin objective. */
+    /**
+     * Creates a fixed-speed game with the selected level's rules.
+     *
+     * @param level selected board and coin objective
+     */
     public Game(Level level) {
         this(level, false);
     }
@@ -53,10 +66,12 @@ public class Game {
         setObstacleCount(startingObstacleCount);
     }
 
+    /** {@return whether the current coin target has been reached} */
     public boolean gameWon() {
         return score == maxScore;
     }
 
+    /** Increments the number of collected coins. */
     public void incScore() {
         score++;
     }
@@ -70,46 +85,58 @@ public class Game {
         maxScore = Math.min(coinGoal, width * height - 2 - count);
     }
 
+    /** {@return the number of board columns} */
     public int getWidth() {
         return width;
     }
 
+    /** {@return the number of board rows} */
     public int getHeight() {
         return height;
     }
 
+    /** Clears points and progress and restores the starting objective. */
     public void resetScore() {
         score = 0;
         scorePoints = 0;
         setObstacleCount(startingObstacleCount);
     }
 
+    /** {@return the board background color} */
     public Color getColor() {
         return color;
     }
 
+    /** {@return the base size of a board cell in pixels} */
     public double getMultiplier() {
         return multiplier;
     }
 
+    /**
+     * Adds the value of a collected coin.
+     *
+     * @param n points to award
+     */
     public void addPoints(int n) {
         scorePoints += n;
     }
 
+    /** {@return the current run's point total} */
     public int getScorePoints() {
         return scorePoints;
     }
 
-    /** Returns the coins collected in the current game. */
+    /** {@return the coins collected in the current game} */
     public int getCollectedCoins() {
         return score;
     }
 
-    /** Returns the current coin target for winning. */
+    /** {@return the current coin target for winning} */
     public int getCoinTarget() {
         return maxScore;
     }
 
+    /** {@return whether special coins can spawn} */
     public boolean isPowerUp() {
         return powerUp;
     }
@@ -124,6 +151,7 @@ public class Game {
         return pace.rateAt(score, coinBoost);
     }
 
+    /** {@return whether the level wraps at its edges by default} */
     public boolean isNoBorder() {
         return noBorder;
     }

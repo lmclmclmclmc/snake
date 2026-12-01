@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/** Holds fixed level walls and obstacles generated during a run. */
 public class Obstacle {
     private static final int MAX_OBSTACLES = 50;
     private final Color color = Color.BLACK;
@@ -15,15 +16,32 @@ public class Obstacle {
     private final int x;
     private final int y;
 
+    /**
+     * Creates an empty obstacle field.
+     *
+     * @param x board width
+     * @param y board height
+     */
     public Obstacle(int x, int y) {
         this(x, y, List.of());
     }
 
-    /** Creates the obstacle field for the selected level. */
+    /**
+     * Creates the obstacle field for the selected level.
+     *
+     * @param level source of the board dimensions and fixed walls
+     */
     public Obstacle(Level level) {
         this(level.width(), level.height(), level.walls());
     }
 
+    /**
+     * Sets the dimensions and installs a fixed wall layout.
+     *
+     * @param x width in cells
+     * @param y height in cells
+     * @param startingWalls fixed level walls
+     */
     private Obstacle(int x, int y, List<Level.Wall> startingWalls) {
         this.x = x;
         this.y = y;
@@ -31,6 +49,13 @@ public class Obstacle {
         reset();
     }
 
+    /**
+     * Adds up to the requested number of obstacles on free cells.
+     *
+     * @param snek snake whose cells must stay free
+     * @param coin current coin
+     * @param amount maximum number of obstacles to add
+     */
     public void newObstacles(Snake snek, Coin coin, int amount) {
         if (amount <= 0 || obstacles.size() >= MAX_OBSTACLES) {
             return;
@@ -50,6 +75,15 @@ public class Obstacle {
         }
     }
 
+    /**
+     * Draws a position within the supplied board bounds.
+     *
+     * @param random random coordinate source
+     * @param width board width
+     * @param height board height
+     * @return an in-bounds grid position
+     * @throws IllegalArgumentException if either dimension is nonpositive
+     */
     static Point randomPoint(Random random, int width, int height) {
         if (width <= 0 || height <= 0) {
             throw new IllegalArgumentException("Board dimensions must be positive");
@@ -57,14 +91,17 @@ public class Obstacle {
         return new Point(random.nextInt(width), random.nextInt(height));
     }
 
+    /** {@return the color of obstacle cells} */
     public Color getColor() {
         return color;
     }
 
+    /** {@return the current list of blocked cells} */
     public ArrayList<Point> getObstacles() {
         return obstacles;
     }
 
+    /** Removes generated obstacles and restores the level's original walls. */
     public void reset() {
         obstacles.clear();
         for (Level.Wall wall : startingWalls) {

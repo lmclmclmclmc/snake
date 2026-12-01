@@ -8,6 +8,7 @@ import java.util.List;
 
 /** Applies grid movement, growth and collision rules without JavaFX. */
 final class SnakeMovement {
+    /** Four movement directions with their grid deltas and sprite rotations. */
     enum Direction {
         UP(0, -1, 0), DOWN(0, 1, 180), LEFT(-1, 0, 270), RIGHT(1, 0, 90);
 
@@ -31,6 +32,14 @@ final class SnakeMovement {
     private boolean wrapPowerUp;
     private boolean dead;
 
+    /**
+     * Creates a centered head and one tail segment.
+     *
+     * @param width number of columns
+     * @param height number of rows
+     * @param wrapByDefault whether the board wraps
+     * @throws IllegalArgumentException if the board cannot fit the starting snake
+     */
     SnakeMovement(int width, int height, boolean wrapByDefault) {
         if (width < 3 || height < 1) {
             throw new IllegalArgumentException("Board must fit the starting snake");
@@ -81,26 +90,41 @@ final class SnakeMovement {
         return grows;
     }
 
+    /** {@return a copy of the head position} */
     Point head() {
         return new Point(head);
     }
 
+    /** {@return copied segment positions ordered from tail to neck} */
     List<Point> body() {
         return body.stream().map(Point::new).toList();
     }
 
+    /**
+     * Tests whether the head or body occupies a cell.
+     *
+     * @param cell grid position to test
+     * @return true when the specified cell is occupied
+     */
     boolean occupies(Point cell) {
         return head.equals(cell) || body.contains(cell);
     }
 
+    /** {@return true after a movement collision} */
     boolean isDead() {
         return dead;
     }
 
+    /**
+     * Updates the temporary border effect.
+     *
+     * @param active whether temporary wrapping is enabled
+     */
     void setWrapPowerUp(boolean active) {
         wrapPowerUp = active;
     }
 
+    /** {@return the sprite angle of the last successful heading in degrees} */
     int rotation() {
         return heading.rotation;
     }

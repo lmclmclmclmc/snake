@@ -64,6 +64,7 @@ final class HighScores {
         }
     }
 
+    /** Reads valid records from local storage into memory. */
     private void load() {
         Properties saved = new Properties();
         try (Reader reader = Files.newBufferedReader(file)) {
@@ -91,6 +92,11 @@ final class HighScores {
         }
     }
 
+    /**
+     * Stages scores in a temporary file and replaces the record file.
+     *
+     * @throws IOException if the record file cannot be written
+     */
     private void save() throws IOException {
         Properties saved = new Properties();
         scores.forEach((level, points) -> saved.setProperty(level.name(), points.toString()));

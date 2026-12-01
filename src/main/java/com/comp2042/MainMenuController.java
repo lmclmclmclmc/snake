@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 
 import java.nio.file.Path;
 
+/** Connects menu choices to run creation and high scores. */
 public class MainMenuController {
 
     @FXML
@@ -29,6 +30,7 @@ public class MainMenuController {
     private final HighScores scores = new HighScores(
             Path.of(System.getProperty("user.home"), ".comp2042-snake", "scores.properties"));
 
+    /** Populates the level selector when the menu is loaded. */
     @FXML
     private void initialize() {
         levelChoice.getItems().setAll(Level.values());
@@ -37,11 +39,17 @@ public class MainMenuController {
         levelChoice.setValue(Level.CLASSIC);
     }
 
+    /**
+     * Refreshes the selected level's description and best score.
+     *
+     * @param selected current level, or null when the selection is empty
+     */
     private void updateLevelDetails(Level selected) {
         levelDescription.setText(selected == null ? "" : selected.description());
         levelBestScore.setText(selected == null ? "" : "Personal best: " + scores.best(selected));
     }
 
+    /** Opens the selected level and hides the main menu. */
     public void handleStart() {
         Level level = levelChoice.getValue();
         if (level == null) {
@@ -58,6 +66,13 @@ public class MainMenuController {
         viewManager.getPrimaryStage().hide();
     }
 
+    /**
+     * Creates run state, prepares the scene, and attaches input handlers.
+     *
+     * @param gameStage target window
+     * @param level selected layout and objective
+     * @param adaptive whether the pace increases with progress
+     */
     private void launchSnake(Stage gameStage, Level level, boolean adaptive) {
         Game game = new Game(level, adaptive);
         Obstacle obstacle = new Obstacle(level);

@@ -5,16 +5,23 @@ import java.util.Random;
 
 /** Creates normal and power-up coins without exposing selection logic to the controller. */
 public class CoinFactory {
+    /** Possible outcomes of a coin spawn roll. */
     enum CoinType {
         NORMAL, GOLD, RAINBOW, BLUE, SILVER
     }
 
     private final Random random;
 
+    /** Creates a factory with a new random generator. */
     public CoinFactory() {
         this(new Random());
     }
 
+    /**
+     * Creates a factory with an injected random generator.
+     *
+     * @param random source used to choose a coin type
+     */
     CoinFactory(Random random) {
         this.random = Objects.requireNonNull(random);
     }
@@ -42,6 +49,13 @@ public class CoinFactory {
         };
     }
 
+    /**
+     * Maps a spawn roll to a coin type.
+     *
+     * @param roll random value from zero to eleven
+     * @param obstacleFieldEmpty whether the level has any obstacles
+     * @return the selected type
+     */
     static CoinType selectType(int roll, boolean obstacleFieldEmpty) {
         return switch (roll) {
             case 1 -> CoinType.GOLD;
@@ -52,6 +66,14 @@ public class CoinFactory {
         };
     }
 
+    /**
+     * Creates a standard coin.
+     *
+     * @param game current board configuration
+     * @param snake current snake
+     * @param obstacle obstacle field
+     * @return a regular coin positioned on an available cell
+     */
     private Coin normal(Game game, Snake snake, Obstacle obstacle) {
         return new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
     }

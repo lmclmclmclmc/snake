@@ -12,6 +12,7 @@ import javafx.util.Duration;
 import java.util.Random;
 import java.util.function.IntConsumer;
 
+/** Coordinates the JavaFX clock, player input, and game state. */
 public class GameController {
     private Snake snek;
     private Coin coin;
@@ -26,6 +27,18 @@ public class GameController {
     private final Timeline animation = new Timeline(
             new KeyFrame(Duration.seconds(1), event -> tick()));
 
+    /**
+     * Creates the controller and configures its initial game clock.
+     *
+     * @param snek starting snake
+     * @param coin initial coin
+     * @param game run state and settings
+     * @param gameView board and score display
+     * @param obstacle obstacle field
+     * @param stage game window
+     * @param returnToMenu action that opens the menu
+     * @param recordScore callback that receives run points
+     */
     public GameController(Snake snek, Coin coin, Game game, GameView gameView,
                           Obstacle obstacle, Stage stage, Runnable returnToMenu, IntConsumer recordScore) {
         this.snek = snek;
@@ -40,6 +53,7 @@ public class GameController {
         animation.setRate(game.tickRate(0));
     }
 
+    /** Advances the snake, handles coin collection, and refreshes the view. */
     private void tick() {
         if (hasEnded()) {
             finishRun();
@@ -72,6 +86,11 @@ public class GameController {
         }
     }
 
+    /**
+     * Handles steering, pause, restart, fullscreen, and menu keys.
+     *
+     * @param event key event from the game scene
+     */
     public void handle(KeyEvent event) {
         KeyCode code = event.getCode();
         if (code.isArrowKey()) {
@@ -123,10 +142,12 @@ public class GameController {
         recordScore.accept(game.getScorePoints());
     }
 
+    /** {@return whether the snake has died or reached the coin target} */
     private boolean hasEnded() {
         return snek.getDead() || game.gameWon();
     }
 
+    /** Records the current score and restores the selected level's initial state. */
     private void reset() {
         finishRun();
         obstacle.reset();
@@ -139,6 +160,7 @@ public class GameController {
         refreshView();
     }
 
+    /** Redraws the board and updates points, progress, and outcome labels. */
     private void refreshView() {
         gameView.drawGrid(coin, snek, obstacle);
         gameView.gameWon();
@@ -146,6 +168,7 @@ public class GameController {
         gameView.updateScoreLabel();
     }
 
+    /** Applies points, progress, power-up effects, and the resulting movement pace. */
     private void collectCoin() {
         snek.ignoreBorders(coin instanceof BlueCoin);
         if (coin instanceof SilverCoin) {
@@ -159,6 +182,7 @@ public class GameController {
         animation.setRate(game.tickRate(coinBoost));
     }
 
+    /** Places the next coin using the coin factory. */
     private void newCoin() {
         coin = coinFactory.create(game, snek, obstacle);
     }

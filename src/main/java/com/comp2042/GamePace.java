@@ -1,6 +1,11 @@
 package com.comp2042;
 
-/** Calculates the movement rate for a run without depending on JavaFX. */
+/**
+ * Calculates the movement rate for a run without depending on JavaFX.
+ *
+ * @param baseRate starting moves per second
+ * @param adaptive whether the rate increases with coins collected
+ */
 record GamePace(double baseRate, boolean adaptive) {
     private static final int COINS_PER_STEP = 3;
     private static final int MAX_STEPS = 4;
