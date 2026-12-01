@@ -1,9 +1,9 @@
 package com.comp2042;
 
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
-import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -12,8 +12,6 @@ import java.io.IOException;
 public class ViewManager {
 
     private Stage primaryStage = new Stage();
-    private AnchorPane root;
-
     private Stage gameStage;
 
     private Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
@@ -24,12 +22,13 @@ public class ViewManager {
 
     /** Loads the menu scene and shows the main window. */
     public void initalizeMainMenu() {
+        Parent root;
         try {
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(Main.class.getResource("/resources/views/MainMenu.fxml"));
             root = loader.load();
         } catch (IOException exception) {
-            exception.printStackTrace();
+            throw new IllegalStateException("Could not open the Snake menu.", exception);
         }
 
         Scene mainScene = new Scene(root);

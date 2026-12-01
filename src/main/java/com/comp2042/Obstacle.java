@@ -1,7 +1,5 @@
 package com.comp2042;
 
-import javafx.scene.paint.Color;
-
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +8,6 @@ import java.util.Random;
 /** Holds fixed level walls and obstacles generated during a run. */
 public class Obstacle {
     private static final int MAX_OBSTACLES = 50;
-    private final Color color = Color.BLACK;
     private final ArrayList<Point> obstacles = new ArrayList<>();
     private final List<Level.Wall> startingWalls;
     private final int x;
@@ -89,11 +86,6 @@ public class Obstacle {
             throw new IllegalArgumentException("Board dimensions must be positive");
         }
         return new Point(random.nextInt(width), random.nextInt(height));
-    }
-
-    /** {@return the color of obstacle cells} */
-    public Color getColor() {
-        return color;
     }
 
     /** {@return the current list of blocked cells} */

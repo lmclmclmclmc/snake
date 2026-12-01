@@ -1,11 +1,7 @@
 package com.comp2042;
 
-import javafx.scene.image.Image;
-
 /** A collectible that creates obstacles on an empty obstacle field. */
 public class SilverCoin extends Coin {
-    private Image image = new Image("resources/views/res/silvercoin.png");
-
     /**
      * Places this power-up on an available cell.
      *
@@ -18,10 +14,6 @@ public class SilverCoin extends Coin {
         super(x, y, snek, obstacle);
     }
 
-    /** {@inheritDoc} */
-    public Image getImage() {
-        return image;
-    }
 
     /** {@inheritDoc} */
     public int getPoints() {

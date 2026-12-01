@@ -1,0 +1,168 @@
+.arcade-menu {
+    -fx-font-family: "System";
+    -fx-background-color: #f2f4e9;
+}
+
+.menu-hero {
+    -fx-padding: 37 36 31 36;
+    -fx-background-color: linear-gradient(to bottom right, #1c3931, #102620);
+}
+
+.menu-title {
+    -fx-font-size: 68px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e6f5d8;
+}
+
+.menu-tagline {
+    -fx-font-size: 15px;
+    -fx-text-fill: #b7c9b9;
+}
+
+.menu-controls {
+    -fx-padding: 16 0 0 0;
+    -fx-border-color: #ffffff29 transparent transparent transparent;
+}
+
+.menu-key {
+    -fx-alignment: center;
+    -fx-padding: 4 9;
+    -fx-min-width: 32;
+    -fx-background-color: #2b473d;
+    -fx-background-radius: 5;
+    -fx-border-color: #496258;
+    -fx-border-radius: 5;
+    -fx-text-fill: #edf5ea;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.menu-key-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: #b7c9b9;
+}
+
+.menu-setup {
+    -fx-padding: 40 37 33 37;
+    -fx-background-color: #f2f4e9;
+}
+
+.setup-title {
+    -fx-padding: 0 0 2 0;
+    -fx-font-size: 31px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a2c23;
+}
+
+.level-card {
+    -fx-padding: 8 15;
+    -fx-min-height: 66;
+    -fx-background-color: #fbfcf5;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: #d9e1d2;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.level-card:hover {
+    -fx-background-color: #f0f7e7;
+    -fx-border-color: #95ad90;
+}
+
+.level-card:selected {
+    -fx-background-color: #e4f2d5;
+    -fx-border-color: #527e51;
+}
+
+.level-card:focused {
+    -fx-border-color: #1e593e;
+}
+
+.level-name {
+    -fx-text-fill: #243a2b;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.level-dimensions, .level-record-label {
+    -fx-text-fill: #516452;
+    -fx-font-size: 11px;
+}
+
+.level-record-label {
+    -fx-font-weight: bold;
+}
+
+.level-record {
+    -fx-text-fill: #234b36;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.setup-description {
+    -fx-alignment: center-left;
+    -fx-text-fill: #405745;
+    -fx-font-size: 13px;
+}
+
+.setup-options {
+    -fx-padding: 11 0 0 0;
+    -fx-border-color: #d5ded0 transparent transparent transparent;
+}
+
+.option-caption {
+    -fx-padding: 0 0 0 25;
+    -fx-font-size: 12px;
+    -fx-text-fill: #516452;
+}
+
+.speed-option {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-text-fill: #263c2f;
+    -fx-cursor: hand;
+}
+
+.speed-option > .box {
+    -fx-background-color: #fcfdf7;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: #779078;
+    -fx-border-radius: 4;
+}
+
+.speed-option:focused > .box {
+    -fx-border-color: #285941;
+}
+
+.speed-option:selected > .box {
+    -fx-background-color: #2f6347;
+}
+
+.speed-option:selected > .box > .mark {
+    -fx-background-color: #f3f8ed;
+}
+
+.play-button {
+    -fx-background-color: #b9eb79;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: #9dd16b;
+    -fx-border-radius: 10;
+    -fx-text-fill: #183521;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.play-button:hover {
+    -fx-background-color: #a7dc68;
+}
+
+.play-button:focused {
+    -fx-border-color: #46774b;
+    -fx-border-width: 2;
+}

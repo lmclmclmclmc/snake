@@ -1,11 +1,7 @@
 package com.comp2042;
 
-import javafx.scene.image.Image;
-
 /** A collectible that grants temporary wall wrapping. */
 public class BlueCoin extends Coin {
-    private Image image = new Image("resources/views/res/bluecoin.png");
-
     /**
      * Places this power-up on an available cell.
      *
@@ -24,8 +20,4 @@ public class BlueCoin extends Coin {
         return points;
     }
 
-    /** {@inheritDoc} */
-    public Image getImage() {
-        return image;
-    }
 }

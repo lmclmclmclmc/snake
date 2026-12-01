@@ -1,17 +1,13 @@
 package com.comp2042;
 
-import javafx.scene.paint.Color;
-
 /** Tracks the board, points and win condition for one run. */
 public class Game {
-    private Color color = Color.web("feffe4");
     private final int width;
     private final int height;
     private int score;
     private int maxScore;
     private final int coinGoal;
     private final int startingObstacleCount;
-    private final double multiplier;
     private int scorePoints;
     private final GamePace pace;
     private final boolean powerUp;
@@ -62,7 +58,6 @@ public class Game {
         this.pace = pace;
         this.coinGoal = coinGoal;
         this.startingObstacleCount = startingObstacleCount;
-        multiplier = height > 50 ? 10 : 20;
         setObstacleCount(startingObstacleCount);
     }
 
@@ -100,16 +95,6 @@ public class Game {
         score = 0;
         scorePoints = 0;
         setObstacleCount(startingObstacleCount);
-    }
-
-    /** {@return the board background color} */
-    public Color getColor() {
-        return color;
-    }
-
-    /** {@return the base size of a board cell in pixels} */
-    public double getMultiplier() {
-        return multiplier;
     }
 
     /**

@@ -5,8 +5,8 @@ import java.util.List;
 
 /** The selectable boards, starting speeds, and win objectives. */
 public enum Level {
-    /** Original open board with a full-board objective. */
-    CLASSIC("Classic", 20, 20, 8.5, Integer.MAX_VALUE, "Fill the original open board."),
+    /** Original open board with a twenty-coin objective. */
+    CLASSIC("Classic", 20, 20, 8.5, 20, "Collect 20 coins on the original open board."),
     /** Slower board with hedges and a ten-coin objective. */
     ORCHARD("Orchard", 18, 16, 6.5, 10, "Collect 10 coins and steer through two rows of hedges."),
     /** Faster board with narrow passages and a fourteen-coin objective. */

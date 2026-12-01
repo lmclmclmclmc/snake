@@ -1,11 +1,7 @@
 package com.comp2042;
 
-import javafx.scene.image.Image;
-
 /** A collectible that temporarily increases the movement rate. */
 public class RainbowCoin extends Coin {
-    private Image image = new Image("resources/views/res/rainbowcoin.png");
-
     /**
      * Places this power-up on an available cell.
      *
@@ -30,8 +26,4 @@ public class RainbowCoin extends Coin {
         return speedBonus;
     }
 
-    /** {@inheritDoc} */
-    public Image getImage() {
-        return image;
-    }
 }

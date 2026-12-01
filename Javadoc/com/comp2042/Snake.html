@@ -76,7 +76,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Snake</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Connects the snake's movement state to obstacles and its JavaFX sprites.</div>
+<div class="block">Connects the snake's movement state to the obstacle field and board renderer.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -89,18 +89,6 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private final javafx.scene.image.ImageView</code></div>
-<div class="col-second even-row-color"><code><a href="#imageBody" class="member-name-link">imageBody</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final javafx.scene.image.ImageView</code></div>
-<div class="col-second odd-row-color"><code><a href="#imageHead" class="member-name-link">imageHead</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final javafx.scene.image.ImageView</code></div>
-<div class="col-second even-row-color"><code><a href="#imageTail" class="member-name-link">imageTail</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final javafx.scene.image.ImageView</code></div>
-<div class="col-second odd-row-color"><code><a href="#imageTurn" class="member-name-link">imageTurn</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>private final <a href="SnakeMovement.html" title="class in com.comp2042">SnakeMovement</a></code></div>
 <div class="col-second even-row-color"><code><a href="#movement" class="member-name-link">movement</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
@@ -160,30 +148,10 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a copy of the current head position.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.image.ImageView</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getImageViewBody()" class="member-name-link">getImageViewBody</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the straight body sprite.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.image.ImageView</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getImageViewHead()" class="member-name-link">getImageViewHead</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the head sprite.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.image.ImageView</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getImageViewTail()" class="member-name-link">getImageViewTail</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the tail sprite.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.image.ImageView</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getImageViewTurn()" class="member-name-link">getImageViewTurn</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the corner sprite.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSnakeDir()" class="member-name-link">getSnakeDir</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHeadingRotation()" class="member-name-link">getHeadingRotation</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the head sprite rotation in degrees.</div>
+<div class="block">Returns the head rotation in degrees.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ignoreBorders(boolean)" class="member-name-link">ignoreBorders</a><wbr>(boolean&nbsp;active)</code></div>
@@ -222,30 +190,6 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="obstacle">
 <h3>obstacle</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="Obstacle.html" title="class in com.comp2042">Obstacle</a></span>&nbsp;<span class="element-name">obstacle</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="imageHead">
-<h3>imageHead</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.image.ImageView</span>&nbsp;<span class="element-name">imageHead</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="imageBody">
-<h3>imageBody</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.image.ImageView</span>&nbsp;<span class="element-name">imageBody</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="imageTurn">
-<h3>imageTurn</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.image.ImageView</span>&nbsp;<span class="element-name">imageTurn</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="imageTail">
-<h3>imageTail</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.image.ImageView</span>&nbsp;<span class="element-name">imageTail</span></div>
 </section>
 </li>
 </ul>
@@ -354,57 +298,13 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="getImageViewHead()">
-<h3>getImageViewHead</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.image.ImageView</span>&nbsp;<span class="element-name">getImageViewHead</span>()</div>
-<div class="block">Returns the head sprite.</div>
+<section class="detail" id="getHeadingRotation()">
+<h3>getHeadingRotation</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getHeadingRotation</span>()</div>
+<div class="block">Returns the head rotation in degrees.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the head sprite</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="getImageViewBody()">
-<h3>getImageViewBody</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.image.ImageView</span>&nbsp;<span class="element-name">getImageViewBody</span>()</div>
-<div class="block">Returns the straight body sprite.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the straight body sprite</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="getImageViewTurn()">
-<h3>getImageViewTurn</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.image.ImageView</span>&nbsp;<span class="element-name">getImageViewTurn</span>()</div>
-<div class="block">Returns the corner sprite.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the corner sprite</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="getSnakeDir()">
-<h3>getSnakeDir</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getSnakeDir</span>()</div>
-<div class="block">Returns the head sprite rotation in degrees.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the head sprite rotation in degrees</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="getImageViewTail()">
-<h3>getImageViewTail</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.image.ImageView</span>&nbsp;<span class="element-name">getImageViewTail</span>()</div>
-<div class="block">Returns the tail sprite.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the tail sprite</dd>
+<dd>the head rotation in degrees</dd>
 </dl>
 </section>
 </li>

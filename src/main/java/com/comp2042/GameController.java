@@ -1,5 +1,6 @@
 package com.comp2042;
 
+import com.comp2042.GameView.Status;
 import com.comp2042.SnakeMovement.Direction;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
@@ -60,11 +61,7 @@ public class GameController {
             return;
         }
 
-        KeyCode previous = steering.heading();
         KeyCode direction = steering.advance();
-        if (previous != direction) {
-            gameView.recordTurn(snek.getHead(), previous, direction);
-        }
         Direction movement = switch (direction) {
             case UP -> Direction.UP;
             case DOWN -> Direction.DOWN;
@@ -97,43 +94,48 @@ public class GameController {
             if (!hasEnded()) {
                 steering.requestTurn(code);
                 animation.play();
+                gameView.showStatus(status());
             }
             event.consume();
             return;
         }
 
-        if (code == KeyCode.P) {
-            if (animation.getStatus() == Animation.Status.RUNNING) {
-                animation.pause();
-            } else if (animation.getStatus() == Animation.Status.PAUSED) {
-                animation.play();
+        switch (code) {
+            case P -> togglePause();
+            case TAB -> restart();
+            case ESCAPE -> exitToMenu();
+            case PLUS, ADD -> stage.setFullScreen(true);
+            case MINUS, SUBTRACT -> stage.setFullScreen(false);
+            case EQUALS -> {
+                if (!event.isShiftDown()) {
+                    return;
+                }
+                stage.setFullScreen(true);
+            }
+            default -> {
+                return;
             }
         }
+        event.consume();
+    }
 
-        if (code == KeyCode.TAB) {
-            reset();
-            event.consume();
+    /** Switches between playing and paused when a run has started. */
+    void togglePause() {
+        if (hasEnded()) {
+            return;
         }
+        switch (animation.getStatus()) {
+            case RUNNING -> animation.pause();
+            case PAUSED -> animation.play();
+            case STOPPED -> { }
+        }
+        gameView.showStatus(status());
+    }
 
-        if (code == KeyCode.PLUS) {
-            gameView.scaleToFullscreen(true, stage, obstacle, snek, coin);
-            gameView.gameOverLabel.setStyle("-fx-font-size: 50;");
-            gameView.gameWonLabel.setStyle("-fx-font-size: 50;");
-            gameView.scoreLabel.setStyle("-fx-font-size: 35;");
-        }
-
-        if (code == KeyCode.MINUS) {
-            gameView.scaleToFullscreen(false, stage, obstacle, snek, coin);
-            gameView.gameOverLabel.setStyle("-fx-font-size: 15;");
-            gameView.gameWonLabel.setStyle("-fx-font-size: 15;");
-            gameView.scoreLabel.setStyle("-fx-font-size: 15;");
-        }
-
-        if (code == KeyCode.ESCAPE) {
-            finishRun();
-            returnToMenu.run();
-            event.consume();
-        }
+    /** Records the current run and displays the menu. */
+    void exitToMenu() {
+        finishRun();
+        returnToMenu.run();
     }
 
     /** Stops the clock and records the score before switching away from the run. */
@@ -148,12 +150,11 @@ public class GameController {
     }
 
     /** Records the current score and restores the selected level's initial state. */
-    private void reset() {
+    void restart() {
         finishRun();
         obstacle.reset();
         game.resetScore();
         steering.reset();
-        gameView.clearTurns();
         snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
         animation.setRate(game.tickRate(0));
@@ -162,10 +163,22 @@ public class GameController {
 
     /** Redraws the board and updates points, progress, and outcome labels. */
     private void refreshView() {
-        gameView.drawGrid(coin, snek, obstacle);
-        gameView.gameWon();
-        gameView.gameOver(snek);
-        gameView.updateScoreLabel();
+        gameView.update(snek, coin, obstacle, status());
+    }
+
+    /** {@return the display state derived from the game and its clock} */
+    private Status status() {
+        if (game.gameWon()) {
+            return Status.WON;
+        }
+        if (snek.getDead()) {
+            return Status.LOST;
+        }
+        return switch (animation.getStatus()) {
+            case RUNNING -> Status.RUNNING;
+            case PAUSED -> Status.PAUSED;
+            case STOPPED -> Status.READY;
+        };
     }
 
     /** Applies points, progress, power-up effects, and the resulting movement pace. */

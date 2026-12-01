@@ -64,7 +64,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/Coin.html" title="class in com.comp2042">Coin</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">A standard collectible with a board position, point value, and sprite.</div>
+<div class="block">A standard collectible with a board position and point value.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/CoinFactory.html" title="class in com.comp2042">CoinFactory</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
@@ -92,7 +92,15 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Renders the board, sprites, scores, and run outcome.</div>
+<div class="block">Displays the active Snake board, its run status, and the controls and scoreboard.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/GameView.BoardSurface.html" title="class in com.comp2042">GameView.BoardSurface</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Maintains square tiles as the available canvas area changes.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="com/comp2042/GameView.Status.html" title="enum class in com.comp2042">GameView.Status</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">Information displayed for each state of a run.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/GoldCoin.html" title="class in com.comp2042">GoldCoin</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -122,36 +130,40 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Connects menu choices to run creation and high scores.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/Obstacle.html" title="class in com.comp2042">Obstacle</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/MainMenuController.Artwork.html" title="class in com.comp2042">MainMenuController.Artwork</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Draws the arcade illustration and the level map thumbnails.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/Obstacle.html" title="class in com.comp2042">Obstacle</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Holds fixed level walls and obstacles generated during a run.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/RainbowCoin.html" title="class in com.comp2042">RainbowCoin</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/RainbowCoin.html" title="class in com.comp2042">RainbowCoin</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A collectible that temporarily increases the movement rate.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/SilverCoin.html" title="class in com.comp2042">SilverCoin</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/SilverCoin.html" title="class in com.comp2042">SilverCoin</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A collectible that creates obstacles on an empty obstacle field.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/Snake.html" title="class in com.comp2042">Snake</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Connects the snake's movement state to obstacles and its JavaFX sprites.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/SnakeMovement.html" title="class in com.comp2042">SnakeMovement</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/Snake.html" title="class in com.comp2042">Snake</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Connects the snake's movement state to the obstacle field and board renderer.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/SnakeMovement.html" title="class in com.comp2042">SnakeMovement</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Applies grid movement, growth and collision rules without JavaFX.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="com/comp2042/SnakeMovement.Direction.html" title="enum class in com.comp2042">SnakeMovement.Direction</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="com/comp2042/SnakeMovement.Direction.html" title="enum class in com.comp2042">SnakeMovement.Direction</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Four movement directions with their grid deltas and sprite rotations.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/Steering.html" title="class in com.comp2042">Steering</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/Steering.html" title="class in com.comp2042">Steering</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Holds the movement direction and one pending turn for a single game.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/ViewManager.html" title="class in com.comp2042">ViewManager</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/ViewManager.html" title="class in com.comp2042">ViewManager</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Creates the menu and game windows and loads the menu FXML.</div>
 </div>
 </div>

@@ -1,11 +1,7 @@
 package com.comp2042;
 
-import javafx.scene.image.Image;
-
 /** A collectible worth more than the standard coin. */
 public class GoldCoin extends Coin {
-    private Image image = new Image("resources/views/res/goldcoin.png");
-
     /**
      * Places this power-up on an available cell.
      *
@@ -18,10 +14,6 @@ public class GoldCoin extends Coin {
         super(x, y, snek, obstacle);
     }
 
-    /** {@inheritDoc} */
-    public Image getImage() {
-        return image;
-    }
 
     /** {@inheritDoc} */
     public int getPoints() {

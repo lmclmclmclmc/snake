@@ -42,7 +42,7 @@ loadScripts(document, 'script');</script>
 <div>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
-<li>Nested&nbsp;|&nbsp;</li>
+<li><a href="#nested-class-summary">Nested</a>&nbsp;|&nbsp;</li>
 <li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-summary">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
@@ -80,6 +80,23 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private static final class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="MainMenuController.Artwork.html" class="type-name-link" title="class in com.comp2042">MainMenuController.Artwork</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Draws the arcade illustration and the level map thumbnails.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- =========== FIELD SUMMARY =========== -->
 <li>
 <section class="field-summary" id="field-summary">
@@ -92,24 +109,33 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>private javafx.scene.control.CheckBox</code></div>
 <div class="col-second even-row-color"><code><a href="#adaptiveSpeed" class="member-name-link">adaptiveSpeed</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private javafx.scene.Scene</code></div>
-<div class="col-second odd-row-color"><code><a href="#gameScene" class="member-name-link">gameScene</a></code></div>
+<div class="col-first odd-row-color"><code>private javafx.scene.control.Button</code></div>
+<div class="col-second odd-row-color"><code><a href="#btn_start" class="member-name-link">btn_start</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private javafx.scene.control.Label</code></div>
-<div class="col-second even-row-color"><code><a href="#levelBestScore" class="member-name-link">levelBestScore</a></code></div>
+<div class="col-first even-row-color"><code>private javafx.scene.canvas.Canvas</code></div>
+<div class="col-second even-row-color"><code><a href="#heroBoard" class="member-name-link">heroBoard</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private javafx.scene.control.ChoiceBox&lt;<a href="Level.html" title="enum class in com.comp2042">Level</a>&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#levelChoice" class="member-name-link">levelChoice</a></code></div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="Level.html" title="enum class in com.comp2042">Level</a>,<wbr>javafx.scene.control.ToggleButton&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#levelButtons" class="member-name-link">levelButtons</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private javafx.scene.control.Label</code></div>
-<div class="col-second even-row-color"><code><a href="#levelDescription" class="member-name-link">levelDescription</a></code></div>
+<div class="col-first even-row-color"><code>private javafx.scene.layout.VBox</code></div>
+<div class="col-second even-row-color"><code><a href="#levelCards" class="member-name-link">levelCards</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final <a href="HighScores.html" title="class in com.comp2042">HighScores</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#scores" class="member-name-link">scores</a></code></div>
+<div class="col-first odd-row-color"><code>private javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color"><code><a href="#levelDescription" class="member-name-link">levelDescription</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final <a href="ViewManager.html" title="class in com.comp2042">ViewManager</a></code></div>
-<div class="col-second even-row-color"><code><a href="#viewManager" class="member-name-link">viewManager</a></code></div>
+<div class="col-first even-row-color"><code>private final <a href="HighScores.html" title="class in com.comp2042">HighScores</a></code></div>
+<div class="col-second even-row-color"><code><a href="#scores" class="member-name-link">scores</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="Level.html" title="enum class in com.comp2042">Level</a>,<wbr>javafx.scene.control.Label&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#scoreValues" class="member-name-link">scoreValues</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final javafx.scene.control.ToggleGroup</code></div>
+<div class="col-second even-row-color"><code><a href="#selection" class="member-name-link">selection</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private final <a href="ViewManager.html" title="class in com.comp2042">ViewManager</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#viewManager" class="member-name-link">viewManager</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -131,12 +157,24 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private javafx.scene.Scene</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createGameScene(javafx.stage.Stage,com.comp2042.Level,boolean)" class="member-name-link">createGameScene</a><wbr>(javafx.stage.Stage&nbsp;gameStage,
+ <a href="Level.html" title="enum class in com.comp2042">Level</a>&nbsp;level,
+ boolean&nbsp;adaptive)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Creates run state, prepares the scene, and attaches input handlers.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private javafx.scene.control.ToggleButton</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createLevelCard(com.comp2042.Level)" class="member-name-link">createLevelCard</a><wbr>(<a href="Level.html" title="enum class in com.comp2042">Level</a>&nbsp;level)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Builds the selectable row and its map preview.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleStart()" class="member-name-link">handleStart</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -145,19 +183,18 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#initialize()" class="member-name-link">initialize</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Populates the level selector when the menu is loaded.</div>
+<div class="block">Draws the cover art, builds the level cards, and selects Classic.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#launchSnake(javafx.stage.Stage,com.comp2042.Level,boolean)" class="member-name-link">launchSnake</a><wbr>(javafx.stage.Stage&nbsp;gameStage,
- <a href="Level.html" title="enum class in com.comp2042">Level</a>&nbsp;level,
- boolean&nbsp;adaptive)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Creates run state, prepares the scene, and attaches input handlers.</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static javafx.scene.control.Label</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#label(java.lang.String,java.lang.String)" class="member-name-link">label</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;style)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a label styled for the menu.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateLevelDetails(com.comp2042.Level)" class="member-name-link">updateLevelDetails</a><wbr>(<a href="Level.html" title="enum class in com.comp2042">Level</a>&nbsp;selected)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#refreshRecords()" class="member-name-link">refreshRecords</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Refreshes the selected level's description and best score.</div>
+<div class="block">Updates visible and accessible records after a run.</div>
 </div>
 </div>
 </div>
@@ -177,9 +214,9 @@ loadScripts(document, 'script');</script>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="levelChoice">
-<h3>levelChoice</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.control.ChoiceBox&lt;<a href="Level.html" title="enum class in com.comp2042">Level</a>&gt;</span>&nbsp;<span class="element-name">levelChoice</span></div>
+<section class="detail" id="levelCards">
+<h3>levelCards</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.layout.VBox</span>&nbsp;<span class="element-name">levelCards</span></div>
 </section>
 </li>
 <li>
@@ -189,9 +226,9 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="levelBestScore">
-<h3>levelBestScore</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">levelBestScore</span></div>
+<section class="detail" id="heroBoard">
+<h3>heroBoard</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.canvas.Canvas</span>&nbsp;<span class="element-name">heroBoard</span></div>
 </section>
 </li>
 <li>
@@ -201,9 +238,27 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="gameScene">
-<h3>gameScene</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.Scene</span>&nbsp;<span class="element-name">gameScene</span></div>
+<section class="detail" id="btn_start">
+<h3>btn_start</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.control.Button</span>&nbsp;<span class="element-name">btn_start</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="selection">
+<h3>selection</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.ToggleGroup</span>&nbsp;<span class="element-name">selection</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="scoreValues">
+<h3>scoreValues</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="Level.html" title="enum class in com.comp2042">Level</a>,<wbr>javafx.scene.control.Label&gt;</span>&nbsp;<span class="element-name">scoreValues</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="levelButtons">
+<h3>levelButtons</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="Level.html" title="enum class in com.comp2042">Level</a>,<wbr>javafx.scene.control.ToggleButton&gt;</span>&nbsp;<span class="element-name">levelButtons</span></div>
 </section>
 </li>
 <li>
@@ -244,18 +299,42 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="initialize()">
 <h3>initialize</h3>
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">initialize</span>()</div>
-<div class="block">Populates the level selector when the menu is loaded.</div>
+<div class="block">Draws the cover art, builds the level cards, and selects Classic.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="updateLevelDetails(com.comp2042.Level)">
-<h3>updateLevelDetails</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateLevelDetails</span><wbr><span class="parameters">(<a href="Level.html" title="enum class in com.comp2042">Level</a>&nbsp;selected)</span></div>
-<div class="block">Refreshes the selected level's description and best score.</div>
+<section class="detail" id="createLevelCard(com.comp2042.Level)">
+<h3>createLevelCard</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.control.ToggleButton</span>&nbsp;<span class="element-name">createLevelCard</span><wbr><span class="parameters">(<a href="Level.html" title="enum class in com.comp2042">Level</a>&nbsp;level)</span></div>
+<div class="block">Builds the selectable row and its map preview.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>selected</code> - current level, or null when the selection is empty</dd>
+<dd><code>level</code> - board represented by the row</dd>
+<dt>Returns:</dt>
+<dd>the level's card toggle</dd>
 </dl>
+</section>
+</li>
+<li>
+<section class="detail" id="label(java.lang.String,java.lang.String)">
+<h3>label</h3>
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">label</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;style)</span></div>
+<div class="block">Creates a label styled for the menu.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>text</code> - text to display</dd>
+<dd><code>style</code> - CSS style class to apply</dd>
+<dt>Returns:</dt>
+<dd>the styled label</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="refreshRecords()">
+<h3>refreshRecords</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">refreshRecords</span>()</div>
+<div class="block">Updates visible and accessible records after a run.</div>
 </section>
 </li>
 <li>
@@ -266,9 +345,9 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="launchSnake(javafx.stage.Stage,com.comp2042.Level,boolean)">
-<h3>launchSnake</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">launchSnake</span><wbr><span class="parameters">(javafx.stage.Stage&nbsp;gameStage,
+<section class="detail" id="createGameScene(javafx.stage.Stage,com.comp2042.Level,boolean)">
+<h3>createGameScene</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.Scene</span>&nbsp;<span class="element-name">createGameScene</span><wbr><span class="parameters">(javafx.stage.Stage&nbsp;gameStage,
  <a href="Level.html" title="enum class in com.comp2042">Level</a>&nbsp;level,
  boolean&nbsp;adaptive)</span></div>
 <div class="block">Creates run state, prepares the scene, and attaches input handlers.</div>
@@ -277,6 +356,8 @@ loadScripts(document, 'script');</script>
 <dd><code>gameStage</code> - target window</dd>
 <dd><code>level</code> - selected layout and objective</dd>
 <dd><code>adaptive</code> - whether the pace increases with progress</dd>
+<dt>Returns:</dt>
+<dd>the game scene for the selected level</dd>
 </dl>
 </section>
 </li>

@@ -30,11 +30,11 @@ Set `JAVA_HOME` to the JDK 17 directory if the terminal selects a different Java
 
 The build creates `target/snake-javafx.jar`. Run it with `java -jar target/snake-javafx.jar` on the operating system and CPU architecture that built it. Rebuild from source for a different platform because JavaFX includes platform-specific libraries.
 
-Choose a level and press **Start**. An arrow key starts movement. The arrow keys steer the snake, **P** toggles pause, **Tab** restarts the level, and **Esc** returns to the menu.
+Select a level card to see its map, objective, and personal best, then press **Play**. An arrow key starts movement. The arrow keys steer the snake, **P** toggles pause, **Tab** restarts the level, and **Esc** returns to the menu. The sidebar also has buttons for pause, restart, and return to the menu.
 
 ## Implemented and working properly
 
-- **Playable levels.** Classic retains the open board and full-board objective. Orchard adds two rows of hedges and a 10-coin target. Maze has narrower passages, a faster base pace, and a 14-coin target.
+- **Playable levels.** Classic keeps the original open board and has a 20-coin target. Orchard adds two rows of hedges and a 10-coin target. Maze has narrower passages, a faster base pace, and a 14-coin target.
 - **Adaptive speed.** The menu option raises movement speed by 0.75 moves per second after every three coins, capped at an extra three moves per second. Rainbow coins still apply their separate boost until another coin is collected. Restarting clears the progress and temporary boost.
 - **Personal bests.** The menu and game show the best score for the selected level. Records survive restarts and are stored in `.comp2042-snake/scores.properties` under the current user's home directory. Fixed and adaptive modes share a best score for each level.
 - **Movement and collision fixes.** The input queue accepts one legal turn per tick. The snake checks the final destination after wrapping, distinguishes an occupied body cell from a tail that is moving away, and only grows after a successful move.
@@ -70,18 +70,18 @@ The nine JUnit classes are under `src/test/java/com/comp2042/`.
 | --- | --- |
 | `GameController` | Coordinates the run, refreshes the view, and delegates movement, steering, and coin creation to their respective classes. |
 | `Game` | Tracks points separately from collected coins. Applies level objectives, obstacle capacity, and the movement pace. |
-| `GameView` | Draws the board from one body snapshot per frame. Displays score, personal best, coin progress, and the run outcome. |
-| `MainMenuController` | Reads level and speed options and connects each run to the shared high-score store. |
-| `Snake` | Wraps the movement model and retains the sprite references used by the view. |
-| `Coin`, `Obstacle` | Avoid occupied cells, and restore the selected level's original obstacles on restart. |
+| `GameView` | Draws a scalable arcade board and a custom jade dragon with directional horns, faceted scales, and a gold tail. A separate sidebar shows score, personal best, and progress, and offers mouse controls. |
+| `MainMenuController` | Builds selectable level cards, shows map previews and saved records, and opens the selected run. |
+| `Snake` | Wraps the movement model and exposes grid positions and heading to the renderer. |
+| `Coin`, `Obstacle` | Avoid occupied cells and keep the board data independent of its theme. Obstacle reset restores the level's original walls. |
 
-The FXML and stylesheet were updated to display level selection, adaptive speed, and personal bests. `pom.xml` and the wrapper files were updated for JDK 17, JUnit, and packaged launch.
+The arcade menu shows board previews, best scores, and the adaptive speed option. The in-game stylesheet applies the same palette to the resizable grid, sidebar, and run messages. `pom.xml` and the wrapper files were updated for JDK 17, JUnit, and packaged launch.
 
-`Main`, `ViewManager`, and the existing coin subclasses received documentation updates.
+`ViewManager` loads the redesigned menu's JavaFX root and surfaces a clear error if the FXML cannot load. Coin subclasses retain their gameplay effects while the view supplies the visual accents. `Main` received documentation updates.
 
 ## Tests and verification
 
-`clean verify` passed all 41 JUnit cases on Apple Silicon macOS using JDK 17. Tests cover direction input, growth and collisions, coin selection, obstacle coordinates, map connectivity, level objectives, pace thresholds, and score persistence and recovery. A build from an empty cache and a path containing spaces passed. The packaged JAR opened the menu and entered Maze in a JavaFX smoke test.
+`clean verify` passed all 42 JUnit cases on Apple Silicon macOS using JDK 17. Tests cover direction input, growth and collisions, coin selection, obstacle coordinates, map connectivity, level objectives, pace thresholds, and score persistence and recovery. A build from an empty cache and a path containing spaces passed. The packaged JAR opened the menu and entered Maze in a JavaFX smoke test.
 
 ## Unexpected problems
 

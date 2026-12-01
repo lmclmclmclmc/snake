@@ -1,19 +1,12 @@
 package com.comp2042;
 
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-
 import java.awt.Point;
 import java.util.List;
 
-/** Connects the snake's movement state to obstacles and its JavaFX sprites. */
+/** Connects the snake's movement state to the obstacle field and board renderer. */
 public class Snake {
     private final SnakeMovement movement;
     private final Obstacle obstacle;
-    private final ImageView imageHead = new ImageView(new Image("resources/views/res/snakehead.png"));
-    private final ImageView imageBody = new ImageView(new Image("resources/views/res/snakebody.png"));
-    private final ImageView imageTurn = new ImageView(new Image("resources/views/res/snaketurnleft.png"));
-    private final ImageView imageTail = new ImageView(new Image("resources/views/res/snaketail.png"));
 
     /**
      * Creates the starting snake and binds it to the level's obstacles.
@@ -73,28 +66,8 @@ public class Snake {
         movement.setWrapPowerUp(active);
     }
 
-    /** {@return the head sprite} */
-    public ImageView getImageViewHead() {
-        return imageHead;
-    }
-
-    /** {@return the straight body sprite} */
-    public ImageView getImageViewBody() {
-        return imageBody;
-    }
-
-    /** {@return the corner sprite} */
-    public ImageView getImageViewTurn() {
-        return imageTurn;
-    }
-
-    /** {@return the head sprite rotation in degrees} */
-    public int getSnakeDir() {
+    /** {@return the head rotation in degrees} */
+    public int getHeadingRotation() {
         return movement.rotation();
-    }
-
-    /** {@return the tail sprite} */
-    public ImageView getImageViewTail() {
-        return imageTail;
     }
 }

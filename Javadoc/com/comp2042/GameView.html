@@ -42,7 +42,7 @@ loadScripts(document, 'script');</script>
 <div>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
-<li>Nested&nbsp;|&nbsp;</li>
+<li><a href="#nested-class-summary">Nested</a>&nbsp;|&nbsp;</li>
 <li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-summary">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
@@ -76,10 +76,32 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">GameView</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Renders the board, sprites, scores, and run outcome.</div>
+<div class="block">Displays the active Snake board, its run status, and the controls and scoreboard.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private static final class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="GameView.BoardSurface.html" class="type-name-link" title="class in com.comp2042">GameView.BoardSurface</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Maintains square tiles as the available canvas area changes.</div>
+</div>
+<div class="col-first odd-row-color"><code>(package private) static enum&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="GameView.Status.html" class="type-name-link" title="enum class in com.comp2042">GameView.Status</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Information displayed for each state of a run.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- =========== FIELD SUMMARY =========== -->
 <li>
 <section class="field-summary" id="field-summary">
@@ -89,56 +111,51 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private int</code></div>
-<div class="col-second even-row-color"><code><a href="#bestScore" class="member-name-link">bestScore</a></code></div>
+<div class="col-first even-row-color"><code>private final boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#adaptive" class="member-name-link">adaptive</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private double</code></div>
-<div class="col-second odd-row-color"><code><a href="#fullScale" class="member-name-link">fullScale</a></code></div>
+<div class="col-first odd-row-color"><code>private int</code></div>
+<div class="col-second odd-row-color"><code><a href="#bestScore" class="member-name-link">bestScore</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private boolean</code></div>
-<div class="col-second even-row-color"><code><a href="#fullsize" class="member-name-link">fullsize</a></code></div>
+<div class="col-first even-row-color"><code>private final javafx.scene.control.Label</code></div>
+<div class="col-second even-row-color"><code><a href="#bestValue" class="member-name-link">bestValue</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final <a href="Game.html" title="class in com.comp2042">Game</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#game" class="member-name-link">game</a></code></div>
+<div class="col-first odd-row-color"><code>private final <a href="GameView.BoardSurface.html" title="class in com.comp2042">GameView.BoardSurface</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#board" class="member-name-link">board</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
-<div class="col-second even-row-color"><code><a href="#gameOverLabel" class="member-name-link">gameOverLabel</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Indicator shown when a collision ends the game.</div>
-</div>
-<div class="col-first odd-row-color"><code>private boolean</code></div>
-<div class="col-second odd-row-color"><code><a href="#gameOverVis" class="member-name-link">gameOverVis</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
-<div class="col-second even-row-color"><code><a href="#gameWonLabel" class="member-name-link">gameWonLabel</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Indicator shown when the coin target is reached.</div>
-</div>
-<div class="col-first odd-row-color"><code>private boolean</code></div>
-<div class="col-second odd-row-color"><code><a href="#gameWonVis" class="member-name-link">gameWonVis</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private javafx.scene.canvas.GraphicsContext</code></div>
-<div class="col-second even-row-color"><code><a href="#gc" class="member-name-link">gc</a></code></div>
+<div class="col-first even-row-color"><code>private final javafx.scene.control.ProgressBar</code></div>
+<div class="col-second even-row-color"><code><a href="#coinProgress" class="member-name-link">coinProgress</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>javafx.scene.canvas.Canvas</code></div>
-<div class="col-second odd-row-color"><code><a href="#gridCanvas" class="member-name-link">gridCanvas</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Canvas attached to the game scene.</div>
-</div>
-<div class="col-first even-row-color"><code>private double</code></div>
-<div class="col-second even-row-color"><code><a href="#initX" class="member-name-link">initX</a></code></div>
+<div class="col-first odd-row-color"><code>private final javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color"><code><a href="#coinValue" class="member-name-link">coinValue</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final <a href="Game.html" title="class in com.comp2042">Game</a></code></div>
+<div class="col-second even-row-color"><code><a href="#game" class="member-name-link">game</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private double</code></div>
-<div class="col-second odd-row-color"><code><a href="#initY" class="member-name-link">initY</a></code></div>
+<div class="col-first odd-row-color"><code>private final <a href="Level.html" title="enum class in com.comp2042">Level</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#level" class="member-name-link">level</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
-<div class="col-second even-row-color"><code><a href="#scoreLabel" class="member-name-link">scoreLabel</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Displays points, the personal best, and coin progress.</div>
-</div>
-<div class="col-first odd-row-color"><code>private final int[][]</code></div>
-<div class="col-second odd-row-color"><code><a href="#turnArray" class="member-name-link">turnArray</a></code></div>
+<div class="col-first even-row-color"><code>private final javafx.scene.layout.StackPane</code></div>
+<div class="col-second even-row-color"><code><a href="#overlay" class="member-name-link">overlay</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private final javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color"><code><a href="#overlayHint" class="member-name-link">overlayHint</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final javafx.scene.control.Label</code></div>
+<div class="col-second even-row-color"><code><a href="#overlayTitle" class="member-name-link">overlayTitle</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private final javafx.scene.control.Button</code></div>
+<div class="col-second odd-row-color"><code><a href="#pause" class="member-name-link">pause</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final javafx.scene.control.Label</code></div>
+<div class="col-second even-row-color"><code><a href="#scoreValue" class="member-name-link">scoreValue</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private <a href="GameView.Status.html" title="enum class in com.comp2042">GameView.Status</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#status" class="member-name-link">status</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final javafx.scene.control.Label</code></div>
+<div class="col-second even-row-color"><code><a href="#statusChip" class="member-name-link">statusChip</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -150,10 +167,12 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.comp2042.Game,int)" class="member-name-link">GameView</a><wbr>(<a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.comp2042.Game,com.comp2042.Level,boolean,int)" class="member-name-link">GameView</a><wbr>(<a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
+ <a href="Level.html" title="enum class in com.comp2042">Level</a>&nbsp;level,
+ boolean&nbsp;adaptive,
  int&nbsp;bestScore)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a view with the level's starting record.</div>
+<div class="block">Creates a game view for the selected level and speed option.</div>
 </div>
 </div>
 </section>
@@ -163,87 +182,53 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearTurns()" class="member-name-link">clearTurns</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Clears sprite turn markers from the previous run.</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static javafx.scene.control.Button</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#action(java.lang.String,java.lang.String)" class="member-name-link">action</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;caption)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a full-width game action button with a stable node identifier.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drawBody(com.comp2042.Snake,java.util.List,int)" class="member-name-link">drawBody</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;&nbsp;body,
- int&nbsp;index)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Draws one body segment from a snapshot of the snake.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drawGrid(com.comp2042.Coin,com.comp2042.Snake,com.comp2042.Obstacle)" class="member-name-link">drawGrid</a><wbr>(<a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
- <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
- <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Paints the background and current board contents.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drawHead(com.comp2042.Snake)" class="member-name-link">drawHead</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Draws the head at its current position and heading.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drawSprite(javafx.scene.image.ImageView,java.awt.Point,int)" class="member-name-link">drawSprite</a><wbr>(javafx.scene.image.ImageView&nbsp;sprite,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;point,
- int&nbsp;rotation)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Rotates and paints a sprite at a grid cell.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#gameOver(com.comp2042.Snake)" class="member-name-link">gameOver</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Shows or hides the collision outcome label.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#gameWon()" class="member-name-link">gameWon</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Shows or hides the win label according to the current objective.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#makeScene(javafx.scene.Scene,com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Obstacle)" class="member-name-link">makeScene</a><wbr>(javafx.scene.Scene&nbsp;scene,
- <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.Scene</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createScene(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Obstacle,java.lang.Runnable,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">createScene</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
- <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</code></div>
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacles,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;togglePause,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;restart,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;returnToMenu)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Initializes the board canvas and game labels.</div>
+<div class="block">Builds the board, controls and scoreboard for the game window.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#recordTurn(java.awt.Point,javafx.scene.input.KeyCode,javafx.scene.input.KeyCode)" class="member-name-link">recordTurn</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;head,
- javafx.scene.input.KeyCode&nbsp;previous,
- javafx.scene.input.KeyCode&nbsp;direction)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private javafx.scene.layout.VBox</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createSidebar(java.lang.Runnable,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">createSidebar</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;togglePause,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;restart,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;returnToMenu)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Records a corner for the cell the head is leaving.</div>
+<div class="block">Creates the sidebar and wires its mouse and keyboard-accessible controls.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scaleToFullscreen(boolean,javafx.stage.Stage,com.comp2042.Obstacle,com.comp2042.Snake,com.comp2042.Coin)" class="member-name-link">scaleToFullscreen</a><wbr>(boolean&nbsp;fullScreen,
- javafx.stage.Stage&nbsp;primaryStage,
- <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
- <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
- <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Switches screen mode and redraws the board.</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#label(java.lang.String,java.lang.String)" class="member-name-link">label</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;style)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates an accessible caption with a game-specific CSS class.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tailRotation(java.awt.Point,java.awt.Point)" class="member-name-link">tailRotation</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;tail,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;adjacent)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showStatus(com.comp2042.GameView.Status)" class="member-name-link">showStatus</a><wbr>(<a href="GameView.Status.html" title="enum class in com.comp2042">GameView.Status</a>&nbsp;next)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Finds the direction from the tail to the adjacent segment after wrapping.</div>
+<div class="block">Updates the state chip, board message, and pause control.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateScoreLabel()" class="member-name-link">updateScoreLabel</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Obstacle,com.comp2042.GameView.Status)" class="member-name-link">update</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
+ <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacles,
+ <a href="GameView.Status.html" title="enum class in com.comp2042">GameView.Status</a>&nbsp;status)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Refreshes the current points, best score, and coin counter.</div>
+<div class="block">Redraws the board and updates the displayed points, progress, and run status.</div>
 </div>
 </div>
 </div>
@@ -263,49 +248,81 @@ loadScripts(document, 'script');</script>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="gridCanvas">
-<h3>gridCanvas</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.canvas.Canvas</span>&nbsp;<span class="element-name">gridCanvas</span></div>
-<div class="block">Canvas attached to the game scene.</div>
+<section class="detail" id="game">
+<h3>game</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="Game.html" title="class in com.comp2042">Game</a></span>&nbsp;<span class="element-name">game</span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="gc">
-<h3>gc</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.canvas.GraphicsContext</span>&nbsp;<span class="element-name">gc</span></div>
+<section class="detail" id="level">
+<h3>level</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="Level.html" title="enum class in com.comp2042">Level</a></span>&nbsp;<span class="element-name">level</span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="gameOverLabel">
-<h3>gameOverLabel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">gameOverLabel</span></div>
-<div class="block">Indicator shown when a collision ends the game.</div>
+<section class="detail" id="adaptive">
+<h3>adaptive</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">adaptive</span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="gameWonLabel">
-<h3>gameWonLabel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">gameWonLabel</span></div>
-<div class="block">Indicator shown when the coin target is reached.</div>
+<section class="detail" id="board">
+<h3>board</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="GameView.BoardSurface.html" title="class in com.comp2042">GameView.BoardSurface</a></span>&nbsp;<span class="element-name">board</span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="scoreLabel">
-<h3>scoreLabel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">scoreLabel</span></div>
-<div class="block">Displays points, the personal best, and coin progress.</div>
+<section class="detail" id="statusChip">
+<h3>statusChip</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">statusChip</span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="gameOverVis">
-<h3>gameOverVis</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">gameOverVis</span></div>
+<section class="detail" id="scoreValue">
+<h3>scoreValue</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">scoreValue</span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="gameWonVis">
-<h3>gameWonVis</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">gameWonVis</span></div>
+<section class="detail" id="bestValue">
+<h3>bestValue</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">bestValue</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="coinValue">
+<h3>coinValue</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">coinValue</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="coinProgress">
+<h3>coinProgress</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.ProgressBar</span>&nbsp;<span class="element-name">coinProgress</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="overlayTitle">
+<h3>overlayTitle</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">overlayTitle</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="overlayHint">
+<h3>overlayHint</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">overlayHint</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="overlay">
+<h3>overlay</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.layout.StackPane</span>&nbsp;<span class="element-name">overlay</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="pause">
+<h3>pause</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Button</span>&nbsp;<span class="element-name">pause</span></div>
 </section>
 </li>
 <li>
@@ -315,39 +332,9 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="game">
-<h3>game</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="Game.html" title="class in com.comp2042">Game</a></span>&nbsp;<span class="element-name">game</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="initX">
-<h3>initX</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">initX</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="initY">
-<h3>initY</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">initY</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="fullScale">
-<h3>fullScale</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">fullScale</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="fullsize">
-<h3>fullsize</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">fullsize</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="turnArray">
-<h3>turnArray</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int[][]</span>&nbsp;<span class="element-name">turnArray</span></div>
+<section class="detail" id="status">
+<h3>status</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="GameView.Status.html" title="enum class in com.comp2042">GameView.Status</a></span>&nbsp;<span class="element-name">status</span></div>
 </section>
 </li>
 </ul>
@@ -359,15 +346,19 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(com.comp2042.Game,int)">
+<section class="detail" id="&lt;init&gt;(com.comp2042.Game,com.comp2042.Level,boolean,int)">
 <h3>GameView</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">GameView</span><wbr><span class="parameters">(<a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
+ <a href="Level.html" title="enum class in com.comp2042">Level</a>&nbsp;level,
+ boolean&nbsp;adaptive,
  int&nbsp;bestScore)</span></div>
-<div class="block">Creates a view with the level's starting record.</div>
+<div class="block">Creates a game view for the selected level and speed option.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>game</code> - state and dimensions to display</dd>
-<dd><code>bestScore</code> - saved best for the selected level</dd>
+<dd><code>game</code> - source of dimensions and scores</dd>
+<dd><code>level</code> - selected board</dd>
+<dd><code>adaptive</code> - whether speed scales with coin progress</dd>
+<dd><code>bestScore</code> - previous personal best</dd>
 </dl>
 </section>
 </li>
@@ -380,157 +371,87 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="makeScene(javafx.scene.Scene,com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Obstacle)">
-<h3>makeScene</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">makeScene</span><wbr><span class="parameters">(javafx.scene.Scene&nbsp;scene,
- <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
+<section class="detail" id="createScene(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Obstacle,java.lang.Runnable,java.lang.Runnable,java.lang.Runnable)">
+<h3>createScene</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.Scene</span>&nbsp;<span class="element-name">createScene</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
- <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</span></div>
-<div class="block">Initializes the board canvas and game labels.</div>
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacles,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;togglePause,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;restart,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;returnToMenu)</span></div>
+<div class="block">Builds the board, controls and scoreboard for the game window.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>scene</code> - scene providing the board dimensions</dd>
-<dd><code>snek</code> - snake to draw</dd>
+<dd><code>snake</code> - initial snake</dd>
 <dd><code>coin</code> - initial coin</dd>
-<dd><code>obstacle</code> - obstacle field</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="scaleToFullscreen(boolean,javafx.stage.Stage,com.comp2042.Obstacle,com.comp2042.Snake,com.comp2042.Coin)">
-<h3>scaleToFullscreen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">scaleToFullscreen</span><wbr><span class="parameters">(boolean&nbsp;fullScreen,
- javafx.stage.Stage&nbsp;primaryStage,
- <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
- <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
- <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin)</span></div>
-<div class="block">Switches screen mode and redraws the board.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>fullScreen</code> - whether to enable fullscreen</dd>
-<dd><code>primaryStage</code> - game window</dd>
-<dd><code>obstacle</code> - obstacle field</dd>
-<dd><code>snek</code> - snake to draw</dd>
-<dd><code>coin</code> - coin to draw</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="drawGrid(com.comp2042.Coin,com.comp2042.Snake,com.comp2042.Obstacle)">
-<h3>drawGrid</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">drawGrid</span><wbr><span class="parameters">(<a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
- <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
- <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</span></div>
-<div class="block">Paints the background and current board contents.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>coin</code> - visible coin</dd>
-<dd><code>snek</code> - snake to render</dd>
-<dd><code>obstacle</code> - obstacle field to render</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="drawHead(com.comp2042.Snake)">
-<h3>drawHead</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">drawHead</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek)</span></div>
-<div class="block">Draws the head at its current position and heading.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>snek</code> - snake to render</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="drawBody(com.comp2042.Snake,java.util.List,int)">
-<h3>drawBody</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">drawBody</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;&nbsp;body,
- int&nbsp;index)</span></div>
-<div class="block">Draws one body segment from a snapshot of the snake.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>snek</code> - source of the sprite images</dd>
-<dd><code>body</code> - positions ordered from tail to neck</dd>
-<dd><code>index</code> - segment index</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="tailRotation(java.awt.Point,java.awt.Point)">
-<h3>tailRotation</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">tailRotation</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;tail,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;adjacent)</span></div>
-<div class="block">Finds the direction from the tail to the adjacent segment after wrapping.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>tail</code> - tail cell</dd>
-<dd><code>adjacent</code> - adjacent body cell</dd>
+<dd><code>obstacles</code> - current obstacle field</dd>
+<dd><code>togglePause</code> - changes between play and pause</dd>
+<dd><code>restart</code> - starts the same level again</dd>
+<dd><code>returnToMenu</code> - exits the current run</dd>
 <dt>Returns:</dt>
-<dd>rotation in degrees</dd>
+<dd>the styled JavaFX scene</dd>
 </dl>
 </section>
 </li>
 <li>
-<section class="detail" id="drawSprite(javafx.scene.image.ImageView,java.awt.Point,int)">
-<h3>drawSprite</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">drawSprite</span><wbr><span class="parameters">(javafx.scene.image.ImageView&nbsp;sprite,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;point,
- int&nbsp;rotation)</span></div>
-<div class="block">Rotates and paints a sprite at a grid cell.</div>
+<section class="detail" id="createSidebar(java.lang.Runnable,java.lang.Runnable,java.lang.Runnable)">
+<h3>createSidebar</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.layout.VBox</span>&nbsp;<span class="element-name">createSidebar</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;togglePause,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;restart,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;returnToMenu)</span></div>
+<div class="block">Creates the sidebar and wires its mouse and keyboard-accessible controls.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>sprite</code> - image view to draw</dd>
-<dd><code>point</code> - grid coordinates</dd>
-<dd><code>rotation</code> - rotation in degrees</dd>
+<dd><code>togglePause</code> - action to pause or resume</dd>
+<dd><code>restart</code> - action to restart</dd>
+<dd><code>returnToMenu</code> - action to open the menu</dd>
+<dt>Returns:</dt>
+<dd>the styled sidebar</dd>
 </dl>
 </section>
 </li>
 <li>
-<section class="detail" id="recordTurn(java.awt.Point,javafx.scene.input.KeyCode,javafx.scene.input.KeyCode)">
-<h3>recordTurn</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">recordTurn</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;head,
- javafx.scene.input.KeyCode&nbsp;previous,
- javafx.scene.input.KeyCode&nbsp;direction)</span></div>
-<div class="block">Records a corner for the cell the head is leaving.</div>
+<section class="detail" id="update(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Obstacle,com.comp2042.GameView.Status)">
+<h3>update</h3>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">update</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
+ <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacles,
+ <a href="GameView.Status.html" title="enum class in com.comp2042">GameView.Status</a>&nbsp;status)</span></div>
+<div class="block">Redraws the board and updates the displayed points, progress, and run status.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>head</code> - current head position</dd>
-<dd><code>previous</code> - old direction</dd>
-<dd><code>direction</code> - new direction</dd>
+<dd><code>snake</code> - current snake</dd>
+<dd><code>coin</code> - current coin</dd>
+<dd><code>obstacles</code> - current obstacle field</dd>
+<dd><code>status</code> - present state of the run</dd>
 </dl>
 </section>
 </li>
 <li>
-<section class="detail" id="clearTurns()">
-<h3>clearTurns</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearTurns</span>()</div>
-<div class="block">Clears sprite turn markers from the previous run.</div>
-</section>
-</li>
-<li>
-<section class="detail" id="gameOver(com.comp2042.Snake)">
-<h3>gameOver</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">gameOver</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek)</span></div>
-<div class="block">Shows or hides the collision outcome label.</div>
+<section class="detail" id="showStatus(com.comp2042.GameView.Status)">
+<h3>showStatus</h3>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">showStatus</span><wbr><span class="parameters">(<a href="GameView.Status.html" title="enum class in com.comp2042">GameView.Status</a>&nbsp;next)</span></div>
+<div class="block">Updates the state chip, board message, and pause control.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>snek</code> - snake whose status is displayed</dd>
+<dd><code>next</code> - current state to display</dd>
 </dl>
 </section>
 </li>
 <li>
-<section class="detail" id="gameWon()">
-<h3>gameWon</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">gameWon</span>()</div>
-<div class="block">Shows or hides the win label according to the current objective.</div>
+<section class="detail" id="label(java.lang.String,java.lang.String)">
+<h3>label</h3>
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">label</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;style)</span></div>
+<div class="block">Creates an accessible caption with a game-specific CSS class.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="updateScoreLabel()">
-<h3>updateScoreLabel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateScoreLabel</span>()</div>
-<div class="block">Refreshes the current points, best score, and coin counter.</div>
+<section class="detail" id="action(java.lang.String,java.lang.String)">
+<h3>action</h3>
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">javafx.scene.control.Button</span>&nbsp;<span class="element-name">action</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;caption)</span></div>
+<div class="block">Creates a full-width game action button with a stable node identifier.</div>
 </section>
 </li>
 </ul>

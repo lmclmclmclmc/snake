@@ -1,14 +1,11 @@
 package com.comp2042;
 
-import javafx.scene.image.Image;
-
-import java.awt.*;
+import java.awt.Point;
 import java.util.Random;
 
-/** A standard collectible with a board position, point value, and sprite. */
+/** A standard collectible with a board position and point value. */
 public class Coin {
     private Point pos;
-    private Image image = new Image("resources/views/res/redcoin.png");
 
     /**
      * Places a coin on a free board cell.
@@ -41,8 +38,4 @@ public class Coin {
         return points;
     }
 
-    /** {@return the sprite displayed for this coin} */
-    public Image getImage() {
-        return image;
-    }
 }

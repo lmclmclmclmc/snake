@@ -55,7 +55,7 @@ class LevelTest {
         assertTrue(Level.CLASSIC.walls().isEmpty());
         assertFalse(Level.ORCHARD.walls().isEmpty());
         assertTrue(Level.MAZE.walls().size() > Level.ORCHARD.walls().size());
-        assertEquals(398, classic.getCoinTarget());
+        assertEquals(20, classic.getCoinTarget());
         assertEquals(10, orchard.getCoinTarget());
         assertEquals(14, maze.getCoinTarget());
         assertTrue(orchard.tickRate(0) < classic.tickRate(0));
@@ -72,6 +72,22 @@ class LevelTest {
         assertEquals(0, orchard.getCollectedCoins());
         assertEquals(10, orchard.getCoinTarget());
         assertFalse(orchard.gameWon());
+    }
+
+    @Test
+    void classicWinsOnTheTwentiethCoinAndKeepsTheTargetOnRestart() {
+        Game classic = new Game(Level.CLASSIC);
+        for (int i = 0; i < 19; i++) {
+            classic.incScore();
+        }
+        assertFalse(classic.gameWon());
+        classic.incScore();
+        assertTrue(classic.gameWon());
+
+        classic.resetScore();
+        assertEquals(0, classic.getCollectedCoins());
+        assertEquals(20, classic.getCoinTarget());
+        assertFalse(classic.gameWon());
     }
 
     @Test
